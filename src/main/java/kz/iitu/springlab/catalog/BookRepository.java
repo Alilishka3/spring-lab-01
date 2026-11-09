@@ -1,59 +1,85 @@
 package kz.iitu.springlab.catalog;
 
-import org.springframework.stereotype.Repository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Slice;
+import org.springframework.data.jpa.repository.EntityGraph;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
-import java.time.Instant;
-import java.util.Comparator;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.atomic.AtomicLong;
 
-@Repository
-public class BookRepository {
+/**
+ * Lab 8: an interface we never implement. Spring Data builds a proxy at start-up;
+ * save/findById/findAll come from SimpleJpaRepository, the rest is parsed from the method names.
+ */
+public interface BookRepository extends JpaRepository<Book, Long> {
 
-    private final Map<Long, Book> storage = new ConcurrentHashMap<>();
-    private final AtomicLong sequence = new AtomicLong();
+    // ---- Task 3.1: five derived queries ----
 
-    public BookRepository() {                       // the first three come from the lab 5 listing
-        save(new Book(null, "Effective Java", "Joshua Bloch", 2018, Genre.PROGRAMMING, "9780134685991", null));
-        save(new Book(null, "Clean Code", "Robert Martin", 2008, Genre.PROGRAMMING, "9780132350884", null));
-        save(new Book(null, "Spring in Action", "Craig Walls", 2022, Genre.PROGRAMMING, "9781617297571", null));
-        save(new Book(null, "Java Concurrency in Practice", "Brian Goetz", 2006, Genre.PROGRAMMING, "9780321349606", null));
-        save(new Book(null, "Design Patterns", "Erich Gamma", 1994, Genre.PROGRAMMING, "9780201633610", null));
-        save(new Book(null, "Introduction to Algorithms", "Thomas Cormen", 2009, Genre.SCIENCE, "9780262033848", null));
-        save(new Book(null, "A Brief History of Time", "Stephen Hawking", 1998, Genre.SCIENCE, "9780553380163", null));
-        save(new Book(null, "The Hobbit", "J. R. R. Tolkien", 1937, Genre.FANTASY, "9780547928227", null));
-        save(new Book(null, "The Alchemist", "Paulo Coelho", 1988, Genre.NOVEL, "9780062316097", null));
-        save(new Book(null, "Great Expectations", "Charles Dickens", 1861, Genre.NOVEL, "9780141439518", null));
-        save(new Book(null, "Head First Java", "Kathy Sierra", 2005, Genre.PROGRAMMING, "9780596009205", null));
-    }
+    List<Book> findByGenre(Genre genre);
 
-    public List<Book> findAll() {
-        return storage.values().stream()
-                .sorted(Comparator.comparing(Book::id))
-                .toList();
-    }
+    List<Book> findByTitleContainingIgnoreCase(String fragment);
 
-    public Optional<Book> findById(long id) {
-        return Optional.ofNullable(storage.get(id));
-    }
+    List<Book> findByYearBetweenOrderByYearDesc(int from, int to);
 
-    public Book save(Book book) {
-        long id = book.id() != null ? book.id() : sequence.incrementAndGet();
-        Instant createdAt = book.createdAt() != null ? book.createdAt() : Instant.now();
-        Book stored = new Book(id, book.title(), book.author(), book.year(),
-                book.genre(), book.isbn(), createdAt);
-        storage.put(id, stored);
-        return stored;
-    }
+    List<Book> findTop3ByGenreOrderByYearDesc(Genre genre);
 
-    public long count() {
-        return storage.size();
-    }
+    long countByAuthorName(String name);                       // a nested property: author.name
 
-    public boolean deleteById(long id) {
-        return storage.remove(id) != null;
-    }
+    // ---- Task 3.2: what a method name cannot express ----
+
+    @Query("""
+           select b from Book b
+           where b.genre = :genre and b.year >= :year
+           order by b.title""")
+    List<Book> search(@Param("genre") Genre genre, @Param("year") int year);
+
+    @Modifying(clearAutomatically = true)
+    @Query("update Book b set b.archived = true where b.year < :year")
+    int archiveOlderThan(@Param("year") int year);             // @Transactional on the caller
+
+    // ---- Task 3.4: the cure for N+1, in two forms ----
+
+    @Query("select b from Book b join fetch b.author")
+    List<Book> findAllWithAuthor();
+
+    @EntityGraph(attributePaths = "author")
+    List<Book> findWithAuthorByGenre(Genre genre);
+
+    /** The API search endpoint (lab 5, variant 1): the same predicate, with the author fetched. */
+    @EntityGraph(attributePaths = {"author", "publisher"})
+    List<Book> findWithAuthorByTitleContainingIgnoreCaseOrderByTitle(String fragment);
+
+    // ---- Task 4: paging and sorting; author and publisher are to-one, so the graph is safe to page ----
+
+    @EntityGraph(attributePaths = {"author", "publisher"})
+    Page<Book> findByGenre(Genre genre, Pageable pageable);
+
+    @Override
+    @EntityGraph(attributePaths = {"author", "publisher"})
+    Page<Book> findAll(Pageable pageable);
+
+    /** Task 4.3: the same page as a Slice — no count query, it asks for size + 1 rows instead. */
+    @EntityGraph(attributePaths = {"author", "publisher"})
+    Slice<Book> findSliceBy(Pageable pageable);
+
+    // ---- one book with everything the details page shows (open-in-view is off) ----
+
+    @EntityGraph(attributePaths = {"author", "publisher", "tags"})
+    Optional<Book> findDetailedById(Long id);
+
+    // ---- duplicate check for create/update ----
+
+    boolean existsByTitleIgnoreCaseAndAuthorNameIgnoreCase(String title, String author);
+
+    boolean existsByTitleIgnoreCaseAndAuthorNameIgnoreCaseAndIdNot(String title, String author, Long id);
+
+    // ---- Variant 1: a derived query by publisher name ----
+
+    @EntityGraph(attributePaths = {"author", "publisher"})
+    List<Book> findByPublisherNameOrderByYear(String name);
 }

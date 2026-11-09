@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" th:lang="${#locale.language}">
 <head th:replace="~{fragments/layout :: head(${book.title})}"></head>
 <body>
 <header th:replace="~{fragments/layout :: header('books')}"></header>
@@ -11,22 +11,26 @@
     <article class="book">
         <div class="cover" th:classappend="${book.genre != null} ? 'g-' + ${#strings.toLowerCase(book.genre)} : 'g-none'" aria-hidden="true">
             <span class="cover-title" th:text="${book.title}">Effective Java</span>
-            <span class="cover-author" th:text="${book.author}">Joshua Bloch</span>
+            <span class="cover-author" th:text="${book.author.name}">Joshua Bloch</span>
         </div>
         <div class="book-body">
             <h1 th:text="${book.title}">Effective Java</h1>
-            <p class="byline"><span th:text="${book.author}">Joshua Bloch</span>, <span th:text="${book.year}">2018</span></p>
+            <p class="byline"><span th:text="${book.author.name}">Joshua Bloch</span>, <span th:text="${book.year}">2018</span></p>
             <dl class="facts">
                 <dt th:text="#{book.genre}">Genre</dt>
                 <dd th:text="${book.genre != null} ? #{${'genre.' + book.genre}} : '—'">Programming</dd>
                 <dt th:text="#{book.isbn}">ISBN</dt>
                 <dd class="isbn" th:text="${book.isbn} ?: #{details.noisbn}">9780134685991</dd>
+                <dt th:text="#{details.publisher}">Publisher</dt>
+                <dd th:text="${book.publisher != null} ? ${book.publisher.name} : '—'">Addison-Wesley</dd>
+                <dt th:text="#{details.tags}">Tags</dt>
+                <dd><span th:each="t : ${book.tags}" class="tag" th:text="${t.name}">java</span><span th:if="${#sets.isEmpty(book.tags)}">—</span></dd>
                 <dt th:text="#{details.added}">Added</dt>
                 <dd th:text="${#temporals.format(createdAt, 'dd.MM.yyyy HH:mm')}">16.10.2026 19:00</dd>
                 <dt>API</dt>
                 <dd><a th:href="@{/api/books/{id}(id=${book.id})}" th:text="#{details.json}">Same record as JSON</a></dd>
             </dl>
-            <div class="actions">
+            <div class="actions" sec:authorize="hasRole('ADMIN')">
                 <a class="btn btn-primary" th:href="@{/books/{id}/edit(id=${book.id})}" th:text="#{details.edit}">Edit</a>
                 <form th:action="@{/books/{id}/delete(id=${book.id})}" method="post"
                       th:attr="data-confirm=#{details.delete.confirm}" onsubmit="return confirm(this.dataset.confirm)">

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+<head th:replace="~{fragments/layout :: head(#{admin.title})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header('admin')}"></header>
+
+<!-- Lab 10, task 3: the administrator area, reachable only with ROLE_ADMIN. -->
+<main class="wrap page">
+    <div class="page-head">
+        <div>
+            <h1 th:text="#{admin.title}">Administration</h1>
+            <p class="lead" th:text="#{admin.lead(${#lists.size(users)})}">2 users in app_user</p>
+        </div>
+    </div>
+
+    <div class="table-scroll">
+        <table class="records">
+            <thead>
+            <tr>
+                <th>#</th>
+                <th th:text="#{admin.username}">Username</th>
+                <th th:text="#{admin.roles}">Roles</th>
+                <th th:text="#{admin.enabled}">Enabled</th>
+                <th th:text="#{admin.hash}">Password hash (first 7 characters)</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="u : ${users}">
+                <td class="num" th:text="${u.id}">1</td>
+                <td th:text="${u.username}">user</td>
+                <td><span class="tag" th:each="r : ${u.roles}" th:text="${r}">USER</span></td>
+                <td th:text="${u.enabled} ? #{admin.yes} : #{admin.no}">yes</td>
+                <td class="isbn" th:text="${#strings.substring(u.passwordHash, 0, 7)} + '…'">$2a$10$…</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

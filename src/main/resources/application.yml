@@ -4,6 +4,27 @@ spring:
   messages:
     basename: messages
     fallback-to-system-locale: false   # en -> messages.properties, not the OS locale (ru)
+  # ---- lab 8: the data access layer ----
+  datasource:
+    url: jdbc:postgresql://localhost:5432/springlab
+    username: springlab
+    password: springlab
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate         # lab 10: Flyway owns the schema, Hibernate only checks it
+    show-sql: true               # you will need to read the SQL
+    properties:
+      hibernate.format_sql: true
+      hibernate.generate_statistics: true    # lets /api/lab8 count the SQL statements
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  data:
+    web:
+      pageable:
+        max-page-size: 50
+        serialization-mode: via-dto          # stable JSON for Page: content + page metadata
 server:
   port: 8080
 app:
@@ -21,6 +42,7 @@ app:
 logging:
   level:
     kz.iitu: INFO
+    org.hibernate.engine.internal.StatisticalLoggingSessionEventListener: WARN
 management:
   endpoints:
     web:

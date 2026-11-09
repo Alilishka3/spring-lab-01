@@ -3,6 +3,7 @@ package kz.iitu.springlab.web;
 import kz.iitu.springlab.service.BookNotFoundException;
 import kz.iitu.springlab.service.DuplicateTitleException;
 import org.springframework.core.Ordered;
+import org.springframework.data.core.PropertyReferenceException;
 import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -46,6 +47,20 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
         problem.setType(URI.create("https://api.iitu.kz/errors/duplicate-title"));
         problem.setTitle("Duplicate title");
         problem.setProperty("bookTitle", ex.getTitle());                 // an extra field
+        return problem;
+    }
+
+    /**
+     * Lab 8: sort=nosuchfield. The Sort is only checked against the entity when the query is built,
+     * i.e. at run time, so Spring Data throws PropertyReferenceException. Without this method it is a 500.
+     */
+    @ExceptionHandler(PropertyReferenceException.class)
+    public ProblemDetail handleBadSort(PropertyReferenceException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+                HttpStatus.BAD_REQUEST, ex.getMessage());                 // 400
+        problem.setType(URI.create("https://api.iitu.kz/errors/bad-sort-property"));
+        problem.setTitle("Unknown sort property");
+        problem.setProperty("property", ex.getPropertyName());
         return problem;
     }
 

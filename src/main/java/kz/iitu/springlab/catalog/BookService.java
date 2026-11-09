@@ -2,97 +2,115 @@ package kz.iitu.springlab.catalog;
 
 import kz.iitu.springlab.service.BookNotFoundException;
 import kz.iitu.springlab.service.DuplicateTitleException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Slice;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
-import java.util.Optional;
 
+/** Lab 8: the in-memory map is gone; every call goes through BookRepository to PostgreSQL. */
 @Service
+@Transactional(readOnly = true)
 public class BookService {
 
     private final BookRepository repository;
+    private final AuthorRepository authors;
 
-    public BookService(BookRepository repository) {
+    public BookService(BookRepository repository, AuthorRepository authors) {
         this.repository = repository;
+        this.authors = authors;
     }
 
-    /** Every book when author is null or blank, otherwise only the books of that author. */
-    public List<Book> findAll(String author) {
-        if (author == null || author.isBlank()) {
-            return repository.findAll();
-        }
-        String needle = author.toLowerCase(Locale.ROOT);
-        return repository.findAll().stream()
-                .filter(b -> b.author().toLowerCase(Locale.ROOT).contains(needle))
-                .toList();
+    /** Task 4: one page of the catalogue, optionally of one genre; sorting comes from the request. */
+    public Page<Book> find(Genre genre, Pageable pageable) {
+        return genre == null
+                ? repository.findAll(pageable)
+                : repository.findByGenre(genre, pageable);
+    }
+
+    /** Task 4.3: the same request as a Slice — no total, no count query. */
+    public Slice<Book> findSlice(Pageable pageable) {
+        return repository.findSliceBy(pageable);
     }
 
     /** Catalogue page: author, title fragment and genre combined; every argument is optional. */
     public List<Book> search(String author, String title, Genre genre) {
+        String authorNeedle = author == null ? "" : author.trim().toLowerCase(Locale.ROOT);
         String titleNeedle = title == null ? "" : title.trim().toLowerCase(Locale.ROOT);
-        return findAll(author).stream()
-                .filter(b -> b.title().toLowerCase(Locale.ROOT).contains(titleNeedle))
-                .filter(b -> genre == null || genre == b.genre())
+        return repository.findAllWithAuthor().stream()              // one statement, no N+1
+                .filter(b -> b.getAuthor().getName().toLowerCase(Locale.ROOT).contains(authorNeedle))
+                .filter(b -> b.getTitle().toLowerCase(Locale.ROOT).contains(titleNeedle))
+                .filter(b -> genre == null || genre == b.getGenre())
+                .sorted(Comparator.comparing(Book::getId))
                 .toList();
     }
 
-    /** Lab 5, variant 1: case-insensitive search by a fragment of the title. */
+    /** Lab 5, variant 1: case-insensitive search by a fragment of the title — now a derived query. */
     public List<Book> searchByTitle(String fragment) {
-        String needle = fragment == null ? "" : fragment.trim().toLowerCase(Locale.ROOT);
-        return repository.findAll().stream()
-                .filter(b -> b.title().toLowerCase(Locale.ROOT).contains(needle))
-                .toList();
+        return repository.findWithAuthorByTitleContainingIgnoreCaseOrderByTitle(
+                fragment == null ? "" : fragment.trim());
     }
 
-    /** Lab 7, variant 1: one page of the collection (page numbers start at 0). */
-    public List<Book> findPage(int page, int size) {
-        return repository.findAll().stream()
-                .skip((long) page * size)
-                .limit(size)
-                .toList();
+    /** Variant 1 (lab 8): the books of one publisher. */
+    public List<Book> findByPublisher(String name) {
+        return repository.findByPublisherNameOrderByYear(name);
     }
 
     public long count() {
         return repository.count();
     }
 
-    public Optional<Book> findById(long id) {
-        return repository.findById(id);
-    }
-
     public Book get(long id) {
-        return repository.findById(id).orElseThrow(() -> new BookNotFoundException(id));
+        return repository.findDetailedById(id).orElseThrow(() -> new BookNotFoundException(id));
     }
 
-    public Book create(Book book) {
-        ensureUnique(book, null);
-        return repository.save(new Book(null, book.title(), book.author(), book.year(),
-                book.genre(), book.isbn(), book.createdAt()));
+    @Transactional
+    @PreAuthorize("hasRole('ADMIN')")           // lab 10: checked on every call, whichever controller makes it
+    public Book create(BookData data) {
+        if (repository.existsByTitleIgnoreCaseAndAuthorNameIgnoreCase(data.title(), data.author())) {
+            throw new DuplicateTitleException(data.title());
+        }
+        Book book = new Book(data.title(), data.genre(), data.year(), data.isbn());
+        authorNamed(data.author()).addBook(book);                       // sets both sides
+        return repository.save(book);
     }
 
-    /** PUT semantics: the whole record is replaced, createdAt is kept from the original. */
-    public Book update(long id, Book book) {
-        Book existing = get(id);                                   // 404 if absent
-        ensureUnique(book, id);
-        return repository.save(new Book(id, book.title(), book.author(), book.year(),
-                book.genre(), book.isbn(), existing.createdAt()));
+    /**
+     * PUT semantics. There is no save() here: the book is managed inside the transaction,
+     * so Hibernate notices the changes and writes them at flush (and bumps the version).
+     */
+    @Transactional
+    @PreAuthorize("hasRole('ADMIN')")           // lab 10: checked on every call, whichever controller makes it
+    public Book update(long id, BookData data) {
+        Book book = get(id);                                            // 404 if absent
+        if (repository.existsByTitleIgnoreCaseAndAuthorNameIgnoreCaseAndIdNot(data.title(), data.author(), id)) {
+            throw new DuplicateTitleException(data.title());
+        }
+        book.setTitle(data.title());
+        book.setYear(data.year());
+        book.setGenre(data.genre());
+        book.setIsbn(data.isbn());
+        if (!book.getAuthor().getName().equalsIgnoreCase(data.author())) {
+            authorNamed(data.author()).addBook(book);                   // the owning side moves author_id
+        }
+        return book;
     }
 
-    /** A second DELETE of the same id is answered with 404: the resource is gone. */
+    /** A second DELETE of the same id is answered with 404: the row is gone. */
+    @Transactional
+    @PreAuthorize("hasRole('ADMIN')")           // lab 10: checked on every call, whichever controller makes it
     public void delete(long id) {
-        if (!repository.deleteById(id)) {
-            throw new BookNotFoundException(id);
-        }
+        Book book = repository.findById(id).orElseThrow(() -> new BookNotFoundException(id));
+        repository.delete(book);
     }
 
-    private void ensureUnique(Book candidate, Long ownId) {
-        boolean taken = repository.findAll().stream()
-                .filter(b -> !b.id().equals(ownId))
-                .anyMatch(b -> b.title().equalsIgnoreCase(candidate.title())
-                        && b.author().equalsIgnoreCase(candidate.author()));
-        if (taken) {
-            throw new DuplicateTitleException(candidate.title());
-        }
+    private Author authorNamed(String name) {
+        return authors.findByNameIgnoreCase(name.trim())
+                .orElseGet(() -> authors.save(new Author(name.trim(), null)));
     }
 }

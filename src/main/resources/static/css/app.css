@@ -251,3 +251,13 @@ input:focus, select:focus { outline: none; border-color: var(--lamp); box-shadow
 @media (prefers-reduced-motion: reduce) {
     .spine { transition: none; }
 }
+
+/* lab 10: who is logged in, the logout button, the login page */
+.who { display: flex; align-items: center; gap: 10px; color: #c9d2e3; font-size: .9rem; }
+.who-name { color: #fff; font-weight: 700; }
+.who-roles { font-size: .8rem; opacity: .8; }
+.who form { margin: 0; }
+.btn-small { padding: 6px 12px; font-size: .85rem; }
+.site-header .btn-quiet { color: #c9d2e3; border-color: rgba(255,255,255,.25); background: transparent; }
+.site-header .btn-quiet:hover { color: #fff; background: rgba(255,255,255,.08); }
+.login-page { max-width: 420px; }

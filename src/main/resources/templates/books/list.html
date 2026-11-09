@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" th:lang="${#locale.language}">
 <head th:replace="~{fragments/layout :: head(#{list.title})}"></head>
 <body>
 <header th:replace="~{fragments/layout :: header('books')}"></header>
@@ -12,7 +12,7 @@
             <h1 th:text="#{list.title}">Catalogue</h1>
             <p class="lead" th:text="#{list.count(${#lists.size(books)}, ${total})}">11 of 11 books</p>
         </div>
-        <a class="btn btn-primary" th:href="@{/books/new}" th:text="#{nav.add}">Add a book</a>
+        <a class="btn btn-primary" sec:authorize="hasRole('ADMIN')" th:href="@{/books/new}" th:text="#{nav.add}">Add a book</a>
     </div>
 
     <form class="filters" th:action="@{/books}" method="get">
@@ -47,7 +47,7 @@
                th:classappend="${book.genre != null} ? 'g-' + ${#strings.toLowerCase(book.genre)} : 'g-none'"
                th:href="@{/books/{id}(id=${book.id})}"
                th:style="'--h:' + ${168 + (book.id * 37) % 64} + 'px'"
-               th:title="${book.title} + ', ' + ${book.author}">
+               th:title="${book.title} + ', ' + ${book.author.name}">
                 <span class="spine-title" th:text="${book.title}">Effective Java</span>
                 <span class="spine-year" th:text="${book.year}">2018</span>
             </a>
@@ -75,7 +75,7 @@
                 <tr th:each="book : ${books}">
                     <td class="num" th:text="${book.id}">1</td>
                     <td><a th:href="@{/books/{id}(id=${book.id})}" th:text="${book.title}">Effective Java</a></td>
-                    <td th:text="${book.author}">Joshua Bloch</td>
+                    <td th:text="${book.author.name}">Joshua Bloch</td>
                     <td class="num" th:text="${book.year}">2018</td>
                     <td><span th:if="${book.genre != null}" class="tag" th:classappend="'g-' + ${#strings.toLowerCase(book.genre)}" th:text="#{${'genre.' + book.genre}}">Programming</span></td>
                     <td class="isbn" th:text="${book.isbn} ?: '—'">9780134685991</td>

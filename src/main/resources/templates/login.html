@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+<head th:replace="~{fragments/layout :: head(#{login.title})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header('login')}"></header>
+
+<!-- Lab 10, variant 1: our own login page instead of the generated one. -->
+<main class="wrap page narrow login-page">
+    <h1 th:text="#{login.title}">Log in</h1>
+    <p class="lead" th:text="#{login.lead}">The catalogue is open to registered readers.</p>
+
+    <!-- /login?error: set by Spring Security after a failed attempt. One message for a wrong
+         username and a wrong password, so the page does not reveal which accounts exist. -->
+    <div class="alert" th:if="${param.error}" role="alert">
+        <p th:text="#{login.error}">Invalid username or password.</p>
+    </div>
+
+    <!-- /login?logout: the logoutSuccessUrl from SecurityConfiguration -->
+    <div class="flash" th:if="${param.logout}" role="status" th:text="#{login.logout}">You have been logged out.</div>
+
+    <!-- th:action makes Thymeleaf add the hidden _csrf field: POST /login is CSRF-checked too -->
+    <form class="form" th:action="@{/login}" method="post">
+        <div class="field">
+            <label for="username" th:text="#{login.username}">Username</label>
+            <input type="text" id="username" name="username" autocomplete="username" required autofocus>
+        </div>
+        <div class="field">
+            <label for="password" th:text="#{login.password}">Password</label>
+            <input type="password" id="password" name="password" autocomplete="current-password" required>
+        </div>
+        <div class="actions">
+            <button class="btn btn-primary" type="submit" th:text="#{login.submit}">Log in</button>
+        </div>
+    </form>
+
+    <p class="hint" th:text="#{login.hint}">Teaching accounts: user / user123 and admin / admin123.</p>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

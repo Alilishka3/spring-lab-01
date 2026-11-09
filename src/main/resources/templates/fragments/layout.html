@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head th:fragment="head(pageTitle)">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -20,13 +21,22 @@
         <nav class="nav" aria-label="Main">
             <a th:href="@{/}" th:text="#{nav.home}">Home</a>
             <a th:href="@{/books}" th:text="#{nav.catalogue}" th:classappend="${active == 'books'} ? 'is-active'">Catalogue</a>
-            <a th:href="@{/books/new}" th:text="#{nav.add}" th:classappend="${active == 'form'} ? 'is-active'">Add a book</a>
-            <a th:href="@{/swagger-ui.html}" th:text="#{nav.api}">API docs</a>
+            <a sec:authorize="hasRole('ADMIN')" th:href="@{/books/new}" th:text="#{nav.add}" th:classappend="${active == 'form'} ? 'is-active'">Add a book</a>
+            <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin}" th:text="#{nav.admin}" th:classappend="${active == 'admin'} ? 'is-active'">Administration</a>
         </nav>
         <div class="lang" aria-label="Language">
             <a href="?lang=en" th:classappend="${#locale.language == 'en'} ? 'is-active'">EN</a>
             <a href="?lang=ru" th:classappend="${#locale.language == 'ru'} ? 'is-active'">RU</a>
         </div>
+        <!-- lab 10: who is looking at the page. Hiding links is a courtesy; the server rules protect the URLs. -->
+        <div class="who" sec:authorize="isAuthenticated()">
+            <span class="who-name" sec:authentication="name">anonymous</span>
+            <span class="who-roles" sec:authentication="principal.authorities">[ROLE_USER]</span>
+            <form th:action="@{/logout}" method="post">
+                <button class="btn btn-quiet btn-small" type="submit" th:text="#{nav.logout}">Log out</button>
+            </form>
+        </div>
+        <a class="btn btn-quiet btn-small" sec:authorize="isAnonymous()" th:href="@{/login}" th:text="#{nav.login}">Log in</a>
     </div>
 </header>
 

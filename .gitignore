@@ -32,3 +32,7 @@ build/
 ### VS Code ###
 .vscode/
 rk-evidence/
+
+### lab 10 ###
+cookies.txt
+lab10/cookies.txt

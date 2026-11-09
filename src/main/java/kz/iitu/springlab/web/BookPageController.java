@@ -2,6 +2,7 @@ package kz.iitu.springlab.web;
 
 import jakarta.validation.Valid;
 import kz.iitu.springlab.catalog.Book;
+import kz.iitu.springlab.catalog.BookData;
 import kz.iitu.springlab.catalog.BookService;
 import kz.iitu.springlab.catalog.Genre;
 import kz.iitu.springlab.service.DuplicateTitleException;
@@ -46,7 +47,7 @@ public class BookPageController {
     public String details(@PathVariable long id, Model model) {
         Book book = service.get(id);                            // 404 page via PageExceptionHandler
         model.addAttribute("book", book);
-        model.addAttribute("createdAt", LocalDateTime.ofInstant(book.createdAt(), ZoneId.systemDefault()));
+        model.addAttribute("createdAt", LocalDateTime.ofInstant(book.getCreatedAt(), ZoneId.systemDefault()));
         return "books/details";
     }
 
@@ -68,8 +69,8 @@ public class BookPageController {
         }
         try {
             Book saved = service.create(toBook(form));
-            flash(redirect, "flash.added", saved.title());
-            return "redirect:/books/" + saved.id();               // Post/Redirect/Get
+            flash(redirect, "flash.added", saved.getTitle());
+            return "redirect:/books/" + saved.getId();               // Post/Redirect/Get
         } catch (DuplicateTitleException ex) {
             binding.reject("book.duplicate");                     // a global error
             model.addAttribute("genres", Genre.values());
@@ -81,11 +82,11 @@ public class BookPageController {
     public String editForm(@PathVariable long id, Model model) {
         Book book = service.get(id);
         BookForm form = new BookForm();
-        form.setTitle(book.title());
-        form.setAuthor(book.author());
-        form.setYear(book.year());
-        form.setGenre(book.genre());
-        form.setIsbn(book.isbn());
+        form.setTitle(book.getTitle());
+        form.setAuthor(book.getAuthor().getName());
+        form.setYear(book.getYear());
+        form.setGenre(book.getGenre());
+        form.setIsbn(book.getIsbn());
         form.setAvailable(true);
         model.addAttribute("form", form);
         model.addAttribute("bookId", id);
@@ -102,7 +103,7 @@ public class BookPageController {
         if (!binding.hasErrors()) {
             try {
                 Book saved = service.update(id, toBook(form));
-                flash(redirect, "flash.updated", saved.title());
+                flash(redirect, "flash.updated", saved.getTitle());
                 return "redirect:/books/" + id;
             } catch (DuplicateTitleException ex) {
                 binding.reject("book.duplicate");
@@ -117,14 +118,14 @@ public class BookPageController {
     public String delete(@PathVariable long id, RedirectAttributes redirect) {
         Book book = service.get(id);
         service.delete(id);
-        flash(redirect, "flash.deleted", book.title());
+        flash(redirect, "flash.deleted", book.getTitle());
         return "redirect:/books";
     }
 
-    private static Book toBook(BookForm form) {
+    private static BookData toBook(BookForm form) {
         String isbn = form.getIsbn() == null || form.getIsbn().isBlank() ? null : form.getIsbn().trim();
-        return new Book(null, form.getTitle().trim(), form.getAuthor().trim(),
-                form.getYear(), form.getGenre(), isbn, null);
+        return new BookData(form.getTitle().trim(), form.getAuthor().trim(),
+                form.getYear(), form.getGenre(), isbn);
     }
 
     private static void flash(RedirectAttributes redirect, String key, String title) {
