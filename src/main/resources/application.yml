@@ -6,7 +6,7 @@ spring:
     fallback-to-system-locale: false   # en -> messages.properties, not the OS locale (ru)
   # ---- lab 8: the data access layer ----
   datasource:
-    url: jdbc:postgresql://localhost:5432/springlab
+    url: jdbc:postgresql://localhost:5432/springlab?currentSchema=library   # lab 11: own schema, the lab 8 tables in public stay untouched
     username: springlab
     password: springlab
   jpa:
@@ -20,6 +20,7 @@ spring:
   flyway:
     enabled: true
     locations: classpath:db/migration
+    default-schema: library      # created by Flyway on the first start
   data:
     web:
       pageable:
@@ -39,6 +40,13 @@ app:
   pagination:
     default-size: 20
     max-size: 100
+  # ---- lab 11: the invoice API as an OAuth 2 resource server ----
+  lab11:
+    issuer: https://identity.example.edu      # the only trusted identity provider
+    audience: https://api.example.edu         # this API; tokens for other APIs are rejected
+    training-issuer: true                     # classroom only: GET /lab11/token signs synthetic tokens
+    working-hours-only: false                 # ABAC extension, 08:00-20:00
+    policy-version: invoices-v1
 logging:
   level:
     kz.iitu: INFO

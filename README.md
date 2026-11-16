@@ -17,6 +17,7 @@ One Spring Boot 4.1 application that grew through laboratory works 1–10:
 | 8 | PostgreSQL, JPA entities and associations, Spring Data repositories, paging | 1 — `Publisher` entity, `GET /api/books/by-publisher` |
 | 9 | Transactions and Flyway (separate project `lab9-transactions`) | — |
 | 10 | Spring Security: Flyway V1-V5, database users, BCrypt, roles, CSRF | 1 - custom login page |
+| 11 | Token-based security: JWT resource server, OAuth 2.1 / OIDC, RBAC, ABAC, audit | - |
 
 ## Run
 
@@ -52,3 +53,26 @@ create schema public authorization springlab;
 | admin | admin123 | USER, ADMIN |
 
 CSRF check: `powershell -ExecutionPolicy Bypass -File lab10\csrf-test.ps1`
+
+
+## Lab 11
+
+The invoice API `GET /api/invoices/{id}` is an OAuth 2 resource server with its own stateless
+SecurityFilterChain (package `kz.iitu.springlab.lab11`). Before any invoice is returned it checks:
+the RS256 signature with the trusted key, `typ` = `at+jwt`, `iss`, `aud`, `exp`/`nbf`, that the token
+is not an ID Token, the scope `invoices:read`, the RBAC permission of the role (task D) and the ABAC
+policy (department, classification, managed device; task E). Each decision is written to the `AUDIT`
+log without the token.
+
+The tables live in the schema `library` (`currentSchema=library`), so the old lab 8 tables in
+`public` are not touched.
+
+* Task A: run `JwtSampleInspector` (main method) in IntelliJ.
+* Tasks B, D, E, F: `./mvnw test` (classes `PolicyTest`, `InvoiceApiSecurityTest`).
+* Live check: start the application, then `powershell -ExecutionPolicy Bypass -File lab11	oken-test.ps1`
+  or the requests in `lab11/invoices.http`.
+* `GET /lab11/token?kind=valid|untrusted-key|wrong-issuer|wrong-audience|expired|no-scope|id-token`
+  is a classroom stand-in for the authorization server; it is switched off in the `prod` profile.
+
+If Tomcat fails with `Unable to establish loopback connection` (Windows user name with non-Latin
+letters), add the VM option `-Djdk.net.unixdomain.tmpdir=C:/Users/Public`.

@@ -1,0 +1,23 @@
+### Lab 11. Run in IntelliJ: the green arrows next to each request. The application must be running.
+
+### 1. Get a synthetic access token from the training issuer
+GET http://localhost:8080/lab11/token?kind=valid
+
+> {% client.global.set("token", response.body); %}
+
+### 2. Read an invoice with it (200)
+GET http://localhost:8080/api/invoices/1
+Authorization: Bearer {{token}}
+
+### 3. Confidential invoice (403, classification not permitted)
+GET http://localhost:8080/api/invoices/3
+Authorization: Bearer {{token}}
+
+### 4. ID Token instead of an access token
+GET http://localhost:8080/lab11/token?kind=id-token
+
+> {% client.global.set("idToken", response.body); %}
+
+### 5. The API refuses it (401, typ must be at+jwt)
+GET http://localhost:8080/api/invoices/1
+Authorization: Bearer {{idToken}}

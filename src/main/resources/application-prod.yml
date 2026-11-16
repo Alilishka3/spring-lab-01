@@ -6,6 +6,9 @@ spring:
 server:
   port: 8080
 app:
+  lab11:
+    training-issuer: false     # production trusts only the real identity provider
+    working-hours-only: true
   mail:
     enabled: true
     retry-count: 5
