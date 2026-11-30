@@ -1,0 +1,53 @@
+
+=== Log in as admin (roles USER and ADMIN) ===
+book id used: 1
+
+=== Task 1.1  First read of book 1 (cache miss: a select is logged) ===
+{"id":1,"title":"Effective Java [rev]","author":"Joshua Bloch","publisher":"Addison-Wesley","year":2018,"genre":"PROGRAMMING","isbn":"9780134685991","archived":false,"createdAt":"2026-11-16T19:04:48.083295Z"}
+    HTTP 200  time_total 0.038406s
+    LOG  2026-12-01T03:25:02.476+05:00 DEBUG 28908 --- [spring-lab] [nio-8080-exec-8] org.hibernate.SQL                        :
+         select
+
+=== Task 1.1  Second identical read (cache hit: no SQL) ===
+{"id":1,"title":"Effective Java [rev]","author":"Joshua Bloch","publisher":"Addison-Wesley","year":2018,"genre":"PROGRAMMING","isbn":"9780134685991","archived":false,"createdAt":"2026-11-16T19:04:48.083295Z"}
+    HTTP 200  time_total 0.007366s
+    LOG  (no matching lines)
+
+=== Task 1.3  The cache from outside: GET /actuator/caches ===
+{"cacheManagers":{"cacheManager":{"caches":{"books":{"target":"com.github.benmanes.caffeine.cache.BoundedLocalCache$BoundedLocalManualCache"}}}}}
+
+=== Task 1.2  Update the book through the edit form (BookService.update, @CacheEvict) ===
+    title: 'Effective Java [rev]' -> 'Effective Java'
+    POST /books/1 -> HTTP 302
+    LOG  2026-12-01T03:25:05.798+05:00 DEBUG 28908 --- [spring-lab] [nio-8080-exec-6] org.hibernate.SQL                        :
+         select
+    LOG  2026-12-01T03:25:06.407+05:00 DEBUG 28908 --- [spring-lab] [nio-8080-exec-8] org.hibernate.SQL                        :
+         select
+    LOG  2026-12-01T03:25:06.438+05:00 DEBUG 28908 --- [spring-lab] [nio-8080-exec-8] org.hibernate.SQL                        :
+         select
+    LOG  2026-12-01T03:25:06.456+05:00 DEBUG 28908 --- [spring-lab] [nio-8080-exec-8] org.hibernate.SQL                        :
+         update
+
+=== Task 1.2  Read again after the update (entry evicted: the select reappears) ===
+{"id":1,"title":"Effective Java","author":"Joshua Bloch","publisher":"Addison-Wesley","year":2018,"genre":"PROGRAMMING","isbn":"9780134685991","archived":false,"createdAt":"2026-11-16T19:04:48.083295Z"}
+    HTTP 200  time_total 0.014977s
+    LOG  2026-12-01T03:25:07.085+05:00 DEBUG 28908 --- [spring-lab] [io-8080-exec-10] org.hibernate.SQL                        :
+         select
+
+=== Task 2  POST /api/loans (confirmation e-mail through the proxy, @Async) ===
+{"id":8,"bookId":1,"member":"admin","dueDate":"2026-12-15","requestThread":"http-nio-8080-exec-3"}
+    HTTP 201  time_total 0.041142s
+    LOG  2026-12-01T03:25:08.099+05:00  INFO 28908 --- [spring-lab] [nio-8080-exec-3] kz.iitu.springlab.loan.LoanService       : loan 8 saved for book 1 on http-nio-8080-exec-3
+    LOG  2026-12-01T03:25:08.101+05:00  INFO 28908 --- [spring-lab] [        async-1] k.i.s.loan.LoanNotificationService       : sending confirmation for loan 8 on async-1
+    LOG  2026-12-01T03:25:10.103+05:00  INFO 28908 --- [spring-lab] [        async-1] k.i.s.loan.LoanNotificationService       : confirmation for loan 8 sent on async-1
+
+=== Task 2  POST /api/loans/self-invocation (same call through 'this': @Async bypassed) ===
+{"id":9,"bookId":1,"member":"admin","dueDate":"2026-12-15","requestThread":"http-nio-8080-exec-5"}
+    HTTP 201  time_total 2.046913s
+    LOG  2026-12-01T03:25:11.000+05:00  INFO 28908 --- [spring-lab] [nio-8080-exec-5] kz.iitu.springlab.loan.LoanService       : loan 9 saved for book 1 on http-nio-8080-exec-5
+    LOG  2026-12-01T03:25:11.001+05:00  INFO 28908 --- [spring-lab] [nio-8080-exec-5] k.i.s.loan.LoanNotificationService       : self-invocation: calling loanConfirmed(9) through 'this' on http-nio-8080-exec-5
+    LOG  2026-12-01T03:25:11.001+05:00  INFO 28908 --- [spring-lab] [nio-8080-exec-5] k.i.s.loan.LoanNotificationService       : sending confirmation for loan 9 on http-nio-8080-exec-5
+    LOG  2026-12-01T03:25:13.001+05:00  INFO 28908 --- [spring-lab] [nio-8080-exec-5] k.i.s.loan.LoanNotificationService       : confirmation for loan 9 sent on http-nio-8080-exec-5
+
+=== Task 3  The @Scheduled job (every 30 s on a sched- thread) ===
+    LOG  2026-12-01T03:24:51.705+05:00  INFO 28908 --- [spring-lab] [        sched-1] k.iitu.springlab.loan.OverdueLoanReport  : 2 overdue loans (thread sched-1)

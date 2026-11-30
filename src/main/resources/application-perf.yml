@@ -1,0 +1,19 @@
+# Lab 13, task 4: the measurement profile.
+#   ./mvnw spring-boot:run -Dspring-boot.run.profiles=perf
+# A deliberately small Tomcat pool (variant 1: 20 threads) so the ceiling is easy to see.
+server:
+  tomcat:
+    threads:
+      max: 20
+spring:
+  jpa:
+    show-sql: false            # no SQL noise while measuring
+  threads:
+    virtual:
+      enabled: false           # second run: set to true, restart, measure with the same command
+app:
+  lab13:
+    permit-slow: true          # /api/slow without authentication, in this profile only
+logging:
+  level:
+    org.hibernate.SQL: warn

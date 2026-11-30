@@ -2,6 +2,11 @@ package kz.iitu.springlab.catalog;
 
 import kz.iitu.springlab.service.BookNotFoundException;
 import kz.iitu.springlab.service.DuplicateTitleException;
+import kz.iitu.springlab.web.dto.BookMapper;
+import kz.iitu.springlab.web.dto.BookResponse;
+import org.springframework.cache.annotation.CacheConfig;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Slice;
@@ -16,14 +21,28 @@ import java.util.Locale;
 /** Lab 8: the in-memory map is gone; every call goes through BookRepository to PostgreSQL. */
 @Service
 @Transactional(readOnly = true)
+@CacheConfig(cacheNames = "books")             // lab 13, task 1: one cache, keyed by the book id
 public class BookService {
 
     private final BookRepository repository;
     private final AuthorRepository authors;
+    private final BookMapper mapper;
 
-    public BookService(BookRepository repository, AuthorRepository authors) {
+    public BookService(BookRepository repository, AuthorRepository authors, BookMapper mapper) {
         this.repository = repository;
         this.authors = authors;
+        this.mapper = mapper;
+    }
+
+    /**
+     * Lab 13, variant 1: the cached read. The cache holds the immutable DTO, never the JPA entity:
+     * an entity outside its persistence context would throw LazyInitializationException on a hit and
+     * would be shared and mutable between requests. A missing book throws, so nothing is cached for it;
+     * "unless" also keeps a null out of the cache.
+     */
+    @Cacheable(key = "#id", unless = "#result == null")
+    public BookResponse byId(long id) {
+        return mapper.toResponse(get(id));
     }
 
     /** Task 4: one page of the catalogue, optionally of one genre; sorting comes from the request. */
@@ -86,6 +105,7 @@ public class BookService {
      */
     @Transactional
     @PreAuthorize("hasRole('ADMIN')")           // lab 10: checked on every call, whichever controller makes it
+    @CacheEvict(key = "#id")                    // lab 13: every write path evicts
     public Book update(long id, BookData data) {
         Book book = get(id);                                            // 404 if absent
         if (repository.existsByTitleIgnoreCaseAndAuthorNameIgnoreCaseAndIdNot(data.title(), data.author(), id)) {
@@ -104,6 +124,7 @@ public class BookService {
     /** A second DELETE of the same id is answered with 404: the row is gone. */
     @Transactional
     @PreAuthorize("hasRole('ADMIN')")           // lab 10: checked on every call, whichever controller makes it
+    @CacheEvict(key = "#id")                    // lab 13: every write path evicts
     public void delete(long id) {
         Book book = repository.findById(id).orElseThrow(() -> new BookNotFoundException(id));
         repository.delete(book);

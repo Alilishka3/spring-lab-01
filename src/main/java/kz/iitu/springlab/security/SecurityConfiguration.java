@@ -35,6 +35,10 @@ public class SecurityConfiguration {
                 // user and admin: read the catalogue (pages and the read-only API)
                 .requestMatchers(HttpMethod.GET, "/books/**").hasAnyRole("USER", "ADMIN")
                 .requestMatchers(HttpMethod.GET, "/api/books/**").hasAnyRole("USER", "ADMIN")
+                // lab 13: borrowing a book triggers the @Async confirmation e-mail
+                .requestMatchers(HttpMethod.POST, "/api/loans/**").hasAnyRole("USER", "ADMIN")
+                // lab 13: the cache seen from outside, and the health check (read-only)
+                .requestMatchers(HttpMethod.GET, "/actuator/health", "/actuator/caches", "/actuator/caches/**").permitAll()
                 // admin only: create, edit, delete
                 .requestMatchers("/books/**").hasRole("ADMIN")
                 // admin only: the administrator area

@@ -80,7 +80,7 @@ public class BookApiController {
     public BookResponse find(
             @Parameter(description = "Identifier of the book", example = "42")
             @PathVariable long id) {
-        return mapper.toResponse(service.get(id));
+        return service.byId(id);                                         // lab 13: served from the cache
     }
 
     @Operation(summary = "Create a book")

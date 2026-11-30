@@ -1,0 +1,14 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.1)
+
+2026-12-01T03:34:50.929+05:00  INFO 12956 --- [reactive-demo] [           main] k.i.r.ReactiveDemoApplication            : Starting ReactiveDemoApplication v0.0.1-SNAPSHOT using Java 25.0.4.1 with PID 12956 (C:\Users\Али\IdeaProjects\spring-lab-lab10\reactive-demo\target\reactive-demo-0.0.1-SNAPSHOT.jar started by Али in C:\Users\Али\IdeaProjects\spring-lab-lab10)
+2026-12-01T03:34:50.963+05:00  INFO 12956 --- [reactive-demo] [           main] k.i.r.ReactiveDemoApplication            : No active profile set, falling back to 1 default profile: "default"
+2026-12-01T03:34:53.465+05:00  INFO 12956 --- [reactive-demo] [           main] o.s.boot.reactor.netty.NettyWebServer    : Netty started on port 8081 (http)
+2026-12-01T03:34:53.471+05:00  INFO 12956 --- [reactive-demo] [           main] k.i.r.ReactiveDemoApplication            : Started ReactiveDemoApplication in 3.267 seconds (process running for 4.169)

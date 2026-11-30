@@ -13,7 +13,7 @@ spring:
     open-in-view: false
     hibernate:
       ddl-auto: validate         # lab 10: Flyway owns the schema, Hibernate only checks it
-    show-sql: true               # you will need to read the SQL
+    show-sql: false              # lab 13: the SQL is printed by the org.hibernate.SQL logger below
     properties:
       hibernate.format_sql: true
       hibernate.generate_statistics: true    # lets /api/lab8 count the SQL statements
@@ -21,6 +21,20 @@ spring:
     enabled: true
     locations: classpath:db/migration
     default-schema: library      # created by Flyway on the first start
+  # ---- lab 13: cache, @Async executor, scheduler ----
+  cache:
+    cache-names: books
+    caffeine:
+      spec: maximumSize=500,expireAfterWrite=10m,recordStats   # recordStats feeds the cache metrics
+  task:
+    execution:
+      thread-name-prefix: async-
+      pool:
+        core-size: 4
+        max-size: 8
+        queue-capacity: 50
+    scheduling:
+      thread-name-prefix: sched-
   data:
     web:
       pageable:
@@ -51,11 +65,12 @@ logging:
   level:
     kz.iitu: INFO
     org.hibernate.engine.internal.StatisticalLoggingSessionEventListener: WARN
+    org.hibernate.SQL: debug                 # lab 13: a cache miss is visible as a select in the log
 management:
   endpoints:
     web:
       exposure:
-        include: health,env,configprops,conditions
+        include: health,env,configprops,conditions,caches,metrics   # lab 13: caches
   endpoint:
     env:
       show-values: ALWAYS

@@ -1,0 +1,366 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.1)
+
+2026-12-01T03:24:34.428+05:00  INFO 28908 --- [spring-lab] [           main] k.iitu.springlab.SpringLab01Application  : Starting SpringLab01Application v0.0.1-SNAPSHOT using Java 25.0.4.1 with PID 28908 (C:\Users\Али\IdeaProjects\spring-lab-lab10\target\spring-lab-01-0.0.1-SNAPSHOT.jar started by Али in C:\Users\Али\IdeaProjects\spring-lab-lab10)
+2026-12-01T03:24:34.434+05:00  INFO 28908 --- [spring-lab] [           main] k.iitu.springlab.SpringLab01Application  : No active profile set, falling back to 1 default profile: "default"
+2026-12-01T03:24:36.574+05:00  INFO 28908 --- [spring-lab] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-01T03:24:36.662+05:00  INFO 28908 --- [spring-lab] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 75 ms. Found 6 JPA repository interfaces.
+2026-12-01T03:24:38.499+05:00  INFO 28908 --- [spring-lab] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-12-01T03:24:38.515+05:00  INFO 28908 --- [spring-lab] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-01T03:24:38.515+05:00  INFO 28908 --- [spring-lab] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
+2026-12-01T03:24:38.563+05:00  INFO 28908 --- [spring-lab] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 4037 ms
+2026-12-01T03:24:39.500+05:00  INFO 28908 --- [spring-lab] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-01T03:24:39.946+05:00  INFO 28908 --- [spring-lab] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@47d9c01
+2026-12-01T03:24:39.946+05:00  INFO 28908 --- [spring-lab] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-01T03:24:39.974+05:00  INFO 28908 --- [spring-lab] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:5432/springlab?currentSchema=library (PostgreSQL 16.1)
+2026-12-01T03:24:40.095+05:00  INFO 28908 --- [spring-lab] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 7 migrations (execution time 00:00.051s)
+2026-12-01T03:24:40.162+05:00  INFO 28908 --- [spring-lab] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "library": 6
+2026-12-01T03:24:40.165+05:00  INFO 28908 --- [spring-lab] [           main] o.f.core.internal.command.DbMigrate      : Schema "library" is up to date. No migration necessary.
+2026-12-01T03:24:40.307+05:00  INFO 28908 --- [spring-lab] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-01T03:24:40.389+05:00  INFO 28908 --- [spring-lab] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-12-01T03:24:41.031+05:00  INFO 28908 --- [spring-lab] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-01T03:24:41.173+05:00  INFO 28908 --- [spring-lab] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/springlab?currentSchema=library]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 16.1
+	Default catalog/schema: springlab/library
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-01T03:24:42.618+05:00  INFO 28908 --- [spring-lab] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-01T03:24:42.705+05:00  INFO 28908 --- [spring-lab] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-01T03:24:42.853+05:00  INFO 28908 --- [spring-lab] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-01T03:24:44.375+05:00  INFO 28908 --- [spring-lab] [           main] k.i.springlab.lifecycle.LifecycleDemo    : LIFECYCLE >> 2026-12-01 03:24:44  1. Constructor called
+2026-12-01T03:24:44.376+05:00  INFO 28908 --- [spring-lab] [           main] k.i.springlab.lifecycle.LifecycleDemo    : LIFECYCLE >> 2026-12-01 03:24:44  2. @PostConstruct executed
+2026-12-01T03:24:44.443+05:00  INFO 28908 --- [spring-lab] [           main] k.i.springlab.notify.ReversedNotifier    : ReversedNotifier initialized
+2026-12-01T03:24:44.934+05:00  INFO 28908 --- [spring-lab] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name databaseUserDetailsService
+2026-12-01T03:24:45.402+05:00  INFO 28908 --- [spring-lab] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-01T03:24:46.429+05:00  INFO 28908 --- [spring-lab] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 6 endpoints beneath base path '/actuator'
+2026-12-01T03:24:46.545+05:00  INFO 28908 --- [spring-lab] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-12-01T03:24:46.568+05:00  INFO 28908 --- [spring-lab] [           main] k.iitu.springlab.SpringLab01Application  : Started SpringLab01Application in 13.05 seconds (process running for 14.004)
+2026-12-01T03:24:46.733+05:00  INFO 28908 --- [spring-lab] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-01T03:24:46.733+05:00  INFO 28908 --- [spring-lab] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-01T03:24:46.736+05:00  INFO 28908 --- [spring-lab] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-01T03:24:46.763+05:00 DEBUG 28908 --- [spring-lab] [           main] org.hibernate.SQL                        : 
+    select
+        count(*) 
+    from
+        book b1_0
+2026-12-01T03:24:46.781+05:00  INFO 28908 --- [spring-lab] [           main] k.iitu.springlab.config.ContainerReport  : Bean definitions in total: 617
+2026-12-01T03:24:46.781+05:00  INFO 28908 --- [spring-lab] [           main] k.iitu.springlab.config.ContainerReport  : Notifier implementations: [console, email, noop, reversed]
+2026-12-01T03:24:46.781+05:00  INFO 28908 --- [spring-lab] [           main] k.iitu.springlab.config.ContainerReport  : Type of the notificationService bean: kz.iitu.springlab.notify.NotificationService
+2026-12-01T03:24:46.783+05:00  WARN 28908 --- [spring-lab] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-01T03:24:46.784+05:00  WARN 28908 --- [spring-lab] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-01T03:24:51.700+05:00 DEBUG 28908 --- [spring-lab] [        sched-1] org.hibernate.SQL                        : 
+    select
+        count(l1_0.id) 
+    from
+        loan l1_0 
+    where
+        l1_0.due_date<? 
+        and l1_0.returned=false
+2026-12-01T03:24:51.705+05:00  INFO 28908 --- [spring-lab] [        sched-1] k.iitu.springlab.loan.OverdueLoanReport  : 2 overdue loans (thread sched-1)
+2026-12-01T03:25:00.467+05:00 DEBUG 28908 --- [spring-lab] [nio-8080-exec-4] org.hibernate.SQL                        : 
+    select
+        au1_0.id,
+        au1_0.enabled,
+        au1_0.password_hash,
+        au1_0.username 
+    from
+        app_user au1_0 
+    where
+        au1_0.username=?
+2026-12-01T03:25:00.503+05:00 DEBUG 28908 --- [spring-lab] [nio-8080-exec-4] org.hibernate.SQL                        : 
+    select
+        r1_0.user_id,
+        r1_0.role 
+    from
+        user_role r1_0 
+    where
+        r1_0.user_id=?
+2026-12-01T03:25:01.422+05:00 DEBUG 28908 --- [spring-lab] [nio-8080-exec-6] org.hibernate.SQL                        : 
+    select
+        b1_0.id,
+        b1_0.archived,
+        a1_0.id,
+        a1_0.country,
+        a1_0.name,
+        b1_0.created_at,
+        b1_0.genre,
+        b1_0.isbn,
+        p1_0.id,
+        p1_0.city,
+        p1_0.name,
+        b1_0.title,
+        b1_0.version,
+        b1_0.year 
+    from
+        book b1_0 
+    left join
+        author a1_0 
+            on a1_0.id=b1_0.author_id 
+    left join
+        publisher p1_0 
+            on p1_0.id=b1_0.publisher_id 
+    order by
+        b1_0.id 
+    offset
+        ? rows 
+    fetch
+        first ? rows only
+2026-12-01T03:25:01.432+05:00 DEBUG 28908 --- [spring-lab] [nio-8080-exec-6] org.hibernate.SQL                        : 
+    select
+        count(b1_0.id) 
+    from
+        book b1_0
+2026-12-01T03:25:02.476+05:00 DEBUG 28908 --- [spring-lab] [nio-8080-exec-8] org.hibernate.SQL                        : 
+    select
+        b1_0.id,
+        b1_0.archived,
+        a1_0.id,
+        a1_0.country,
+        a1_0.name,
+        b1_0.created_at,
+        b1_0.genre,
+        b1_0.isbn,
+        p1_0.id,
+        p1_0.city,
+        p1_0.name,
+        t1_0.book_id,
+        t1_1.id,
+        t1_1.name,
+        b1_0.title,
+        b1_0.version,
+        b1_0.year 
+    from
+        book b1_0 
+    left join
+        author a1_0 
+            on a1_0.id=b1_0.author_id 
+    left join
+        publisher p1_0 
+            on p1_0.id=b1_0.publisher_id 
+    left join
+        book_tag t1_0 
+            on b1_0.id=t1_0.book_id 
+    left join
+        tag t1_1 
+            on t1_1.id=t1_0.tag_id 
+    where
+        b1_0.id=?
+2026-12-01T03:25:05.798+05:00 DEBUG 28908 --- [spring-lab] [nio-8080-exec-6] org.hibernate.SQL                        : 
+    select
+        b1_0.id,
+        b1_0.archived,
+        a1_0.id,
+        a1_0.country,
+        a1_0.name,
+        b1_0.created_at,
+        b1_0.genre,
+        b1_0.isbn,
+        p1_0.id,
+        p1_0.city,
+        p1_0.name,
+        t1_0.book_id,
+        t1_1.id,
+        t1_1.name,
+        b1_0.title,
+        b1_0.version,
+        b1_0.year 
+    from
+        book b1_0 
+    left join
+        author a1_0 
+            on a1_0.id=b1_0.author_id 
+    left join
+        publisher p1_0 
+            on p1_0.id=b1_0.publisher_id 
+    left join
+        book_tag t1_0 
+            on b1_0.id=t1_0.book_id 
+    left join
+        tag t1_1 
+            on t1_1.id=t1_0.tag_id 
+    where
+        b1_0.id=?
+2026-12-01T03:25:06.407+05:00 DEBUG 28908 --- [spring-lab] [nio-8080-exec-8] org.hibernate.SQL                        : 
+    select
+        b1_0.id,
+        b1_0.archived,
+        a1_0.id,
+        a1_0.country,
+        a1_0.name,
+        b1_0.created_at,
+        b1_0.genre,
+        b1_0.isbn,
+        p1_0.id,
+        p1_0.city,
+        p1_0.name,
+        t1_0.book_id,
+        t1_1.id,
+        t1_1.name,
+        b1_0.title,
+        b1_0.version,
+        b1_0.year 
+    from
+        book b1_0 
+    left join
+        author a1_0 
+            on a1_0.id=b1_0.author_id 
+    left join
+        publisher p1_0 
+            on p1_0.id=b1_0.publisher_id 
+    left join
+        book_tag t1_0 
+            on b1_0.id=t1_0.book_id 
+    left join
+        tag t1_1 
+            on t1_1.id=t1_0.tag_id 
+    where
+        b1_0.id=?
+2026-12-01T03:25:06.438+05:00 DEBUG 28908 --- [spring-lab] [nio-8080-exec-8] org.hibernate.SQL                        : 
+    select
+        b1_0.id 
+    from
+        book b1_0 
+    left join
+        author a1_0 
+            on a1_0.id=b1_0.author_id 
+    where
+        upper(b1_0.title)=upper(?) 
+        and upper(a1_0.name)=upper(?) 
+        and b1_0.id<>? 
+    fetch
+        first ? rows only
+2026-12-01T03:25:06.456+05:00 DEBUG 28908 --- [spring-lab] [nio-8080-exec-8] org.hibernate.SQL                        : 
+    update
+        book 
+    set
+        archived=?,
+        author_id=?,
+        genre=?,
+        isbn=?,
+        publisher_id=?,
+        title=?,
+        version=?,
+        year=? 
+    where
+        id=? 
+        and version=?
+2026-12-01T03:25:07.085+05:00 DEBUG 28908 --- [spring-lab] [io-8080-exec-10] org.hibernate.SQL                        : 
+    select
+        b1_0.id,
+        b1_0.archived,
+        a1_0.id,
+        a1_0.country,
+        a1_0.name,
+        b1_0.created_at,
+        b1_0.genre,
+        b1_0.isbn,
+        p1_0.id,
+        p1_0.city,
+        p1_0.name,
+        t1_0.book_id,
+        t1_1.id,
+        t1_1.name,
+        b1_0.title,
+        b1_0.version,
+        b1_0.year 
+    from
+        book b1_0 
+    left join
+        author a1_0 
+            on a1_0.id=b1_0.author_id 
+    left join
+        publisher p1_0 
+            on p1_0.id=b1_0.publisher_id 
+    left join
+        book_tag t1_0 
+            on b1_0.id=t1_0.book_id 
+    left join
+        tag t1_1 
+            on t1_1.id=t1_0.tag_id 
+    where
+        b1_0.id=?
+2026-12-01T03:25:08.077+05:00 DEBUG 28908 --- [spring-lab] [nio-8080-exec-3] org.hibernate.SQL                        : 
+    select
+        count(*) 
+    from
+        book b1_0 
+    where
+        b1_0.id=?
+2026-12-01T03:25:08.090+05:00 DEBUG 28908 --- [spring-lab] [nio-8080-exec-3] org.hibernate.SQL                        : 
+    insert 
+    into
+        loan
+        (book_id, due_date, loaned_on, member, returned) 
+    values
+        (?, ?, ?, ?, ?)
+2026-12-01T03:25:08.099+05:00  INFO 28908 --- [spring-lab] [nio-8080-exec-3] kz.iitu.springlab.loan.LoanService       : loan 8 saved for book 1 on http-nio-8080-exec-3
+2026-12-01T03:25:08.101+05:00  INFO 28908 --- [spring-lab] [        async-1] k.i.s.loan.LoanNotificationService       : sending confirmation for loan 8 on async-1
+2026-12-01T03:25:10.103+05:00  INFO 28908 --- [spring-lab] [        async-1] k.i.s.loan.LoanNotificationService       : confirmation for loan 8 sent on async-1
+2026-12-01T03:25:10.996+05:00 DEBUG 28908 --- [spring-lab] [nio-8080-exec-5] org.hibernate.SQL                        : 
+    select
+        count(*) 
+    from
+        book b1_0 
+    where
+        b1_0.id=?
+2026-12-01T03:25:10.998+05:00 DEBUG 28908 --- [spring-lab] [nio-8080-exec-5] org.hibernate.SQL                        : 
+    insert 
+    into
+        loan
+        (book_id, due_date, loaned_on, member, returned) 
+    values
+        (?, ?, ?, ?, ?)
+2026-12-01T03:25:11.000+05:00  INFO 28908 --- [spring-lab] [nio-8080-exec-5] kz.iitu.springlab.loan.LoanService       : loan 9 saved for book 1 on http-nio-8080-exec-5
+2026-12-01T03:25:11.001+05:00  INFO 28908 --- [spring-lab] [nio-8080-exec-5] k.i.s.loan.LoanNotificationService       : self-invocation: calling loanConfirmed(9) through 'this' on http-nio-8080-exec-5
+2026-12-01T03:25:11.001+05:00  INFO 28908 --- [spring-lab] [nio-8080-exec-5] k.i.s.loan.LoanNotificationService       : sending confirmation for loan 9 on http-nio-8080-exec-5
+2026-12-01T03:25:13.001+05:00  INFO 28908 --- [spring-lab] [nio-8080-exec-5] k.i.s.loan.LoanNotificationService       : confirmation for loan 9 sent on http-nio-8080-exec-5
+2026-12-01T03:25:21.708+05:00 DEBUG 28908 --- [spring-lab] [        sched-1] org.hibernate.SQL                        : 
+    select
+        count(l1_0.id) 
+    from
+        loan l1_0 
+    where
+        l1_0.due_date<? 
+        and l1_0.returned=false
+2026-12-01T03:25:21.711+05:00  INFO 28908 --- [spring-lab] [        sched-1] k.iitu.springlab.loan.OverdueLoanReport  : 2 overdue loans (thread sched-1)
+2026-12-01T03:25:51.713+05:00 DEBUG 28908 --- [spring-lab] [        sched-1] org.hibernate.SQL                        : 
+    select
+        count(l1_0.id) 
+    from
+        loan l1_0 
+    where
+        l1_0.due_date<? 
+        and l1_0.returned=false
+2026-12-01T03:25:51.715+05:00  INFO 28908 --- [spring-lab] [        sched-1] k.iitu.springlab.loan.OverdueLoanReport  : 2 overdue loans (thread sched-1)
+2026-12-01T03:26:21.718+05:00 DEBUG 28908 --- [spring-lab] [        sched-1] org.hibernate.SQL                        : 
+    select
+        count(l1_0.id) 
+    from
+        loan l1_0 
+    where
+        l1_0.due_date<? 
+        and l1_0.returned=false
+2026-12-01T03:26:21.719+05:00  INFO 28908 --- [spring-lab] [        sched-1] k.iitu.springlab.loan.OverdueLoanReport  : 2 overdue loans (thread sched-1)
+2026-12-01T03:26:51.723+05:00 DEBUG 28908 --- [spring-lab] [        sched-1] org.hibernate.SQL                        : 
+    select
+        count(l1_0.id) 
+    from
+        loan l1_0 
+    where
+        l1_0.due_date<? 
+        and l1_0.returned=false
+2026-12-01T03:26:51.725+05:00  INFO 28908 --- [spring-lab] [        sched-1] k.iitu.springlab.loan.OverdueLoanReport  : 2 overdue loans (thread sched-1)

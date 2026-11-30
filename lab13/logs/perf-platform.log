@@ -1,0 +1,65 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.1)
+
+2026-12-01T03:28:00.622+05:00  INFO 50888 --- [spring-lab] [           main] k.iitu.springlab.SpringLab01Application  : Starting SpringLab01Application v0.0.1-SNAPSHOT using Java 25.0.4.1 with PID 50888 (C:\Users\Али\IdeaProjects\spring-lab-lab10\target\spring-lab-01-0.0.1-SNAPSHOT.jar started by Али in C:\Users\Али\IdeaProjects\spring-lab-lab10)
+2026-12-01T03:28:00.626+05:00  INFO 50888 --- [spring-lab] [           main] k.iitu.springlab.SpringLab01Application  : The following 1 profile is active: "perf"
+2026-12-01T03:28:02.806+05:00  INFO 50888 --- [spring-lab] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-01T03:28:02.887+05:00  INFO 50888 --- [spring-lab] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 68 ms. Found 6 JPA repository interfaces.
+2026-12-01T03:28:04.870+05:00  INFO 50888 --- [spring-lab] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-12-01T03:28:04.887+05:00  INFO 50888 --- [spring-lab] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-01T03:28:04.888+05:00  INFO 50888 --- [spring-lab] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
+2026-12-01T03:28:04.981+05:00  INFO 50888 --- [spring-lab] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 4258 ms
+2026-12-01T03:28:05.826+05:00  INFO 50888 --- [spring-lab] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-01T03:28:06.249+05:00  INFO 50888 --- [spring-lab] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@3e8afc2d
+2026-12-01T03:28:06.252+05:00  INFO 50888 --- [spring-lab] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-01T03:28:06.294+05:00  INFO 50888 --- [spring-lab] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:5432/springlab?currentSchema=library (PostgreSQL 16.1)
+2026-12-01T03:28:06.445+05:00  INFO 50888 --- [spring-lab] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 7 migrations (execution time 00:00.063s)
+2026-12-01T03:28:06.504+05:00  INFO 50888 --- [spring-lab] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "library": 6
+2026-12-01T03:28:06.511+05:00  INFO 50888 --- [spring-lab] [           main] o.f.core.internal.command.DbMigrate      : Schema "library" is up to date. No migration necessary.
+2026-12-01T03:28:06.690+05:00  INFO 50888 --- [spring-lab] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-01T03:28:06.761+05:00  INFO 50888 --- [spring-lab] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-12-01T03:28:07.416+05:00  INFO 50888 --- [spring-lab] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-01T03:28:07.535+05:00  INFO 50888 --- [spring-lab] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/springlab?currentSchema=library]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 16.1
+	Default catalog/schema: springlab/library
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-01T03:28:09.027+05:00  INFO 50888 --- [spring-lab] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-01T03:28:09.101+05:00  INFO 50888 --- [spring-lab] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-01T03:28:09.262+05:00  INFO 50888 --- [spring-lab] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-01T03:28:10.631+05:00  INFO 50888 --- [spring-lab] [           main] k.i.springlab.lifecycle.LifecycleDemo    : LIFECYCLE >> 2026-12-01 03:28:10  1. Constructor called
+2026-12-01T03:28:10.633+05:00  INFO 50888 --- [spring-lab] [           main] k.i.springlab.lifecycle.LifecycleDemo    : LIFECYCLE >> 2026-12-01 03:28:10  2. @PostConstruct executed
+2026-12-01T03:28:10.711+05:00  INFO 50888 --- [spring-lab] [           main] k.i.springlab.notify.ReversedNotifier    : ReversedNotifier initialized
+2026-12-01T03:28:11.350+05:00  INFO 50888 --- [spring-lab] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name databaseUserDetailsService
+2026-12-01T03:28:11.864+05:00  INFO 50888 --- [spring-lab] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-01T03:28:12.946+05:00  INFO 50888 --- [spring-lab] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 6 endpoints beneath base path '/actuator'
+2026-12-01T03:28:13.050+05:00  INFO 50888 --- [spring-lab] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-12-01T03:28:13.065+05:00  INFO 50888 --- [spring-lab] [           main] k.iitu.springlab.SpringLab01Application  : Started SpringLab01Application in 13.409 seconds (process running for 14.433)
+2026-12-01T03:28:13.170+05:00  INFO 50888 --- [spring-lab] [           main] k.iitu.springlab.config.ContainerReport  : Bean definitions in total: 617
+2026-12-01T03:28:13.171+05:00  INFO 50888 --- [spring-lab] [           main] k.iitu.springlab.config.ContainerReport  : Notifier implementations: [console, email, noop, reversed]
+2026-12-01T03:28:13.171+05:00  INFO 50888 --- [spring-lab] [           main] k.iitu.springlab.config.ContainerReport  : Type of the notificationService bean: kz.iitu.springlab.notify.NotificationService
+2026-12-01T03:28:13.173+05:00  WARN 50888 --- [spring-lab] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-01T03:28:13.173+05:00  WARN 50888 --- [spring-lab] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-01T03:28:13.280+05:00  INFO 50888 --- [spring-lab] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-01T03:28:13.280+05:00  INFO 50888 --- [spring-lab] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-01T03:28:13.281+05:00  INFO 50888 --- [spring-lab] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-01T03:28:18.237+05:00  INFO 50888 --- [spring-lab] [        sched-1] k.iitu.springlab.loan.OverdueLoanReport  : 2 overdue loans (thread sched-1)
+2026-12-01T03:28:48.242+05:00  INFO 50888 --- [spring-lab] [        sched-1] k.iitu.springlab.loan.OverdueLoanReport  : 2 overdue loans (thread sched-1)
+2026-12-01T03:29:18.250+05:00  INFO 50888 --- [spring-lab] [        sched-1] k.iitu.springlab.loan.OverdueLoanReport  : 2 overdue loans (thread sched-1)
+2026-12-01T03:29:48.256+05:00  INFO 50888 --- [spring-lab] [        sched-1] k.iitu.springlab.loan.OverdueLoanReport  : 2 overdue loans (thread sched-1)
+2026-12-01T03:30:18.262+05:00  INFO 50888 --- [spring-lab] [        sched-1] k.iitu.springlab.loan.OverdueLoanReport  : 2 overdue loans (thread sched-1)
+2026-12-01T03:30:48.266+05:00  INFO 50888 --- [spring-lab] [        sched-1] k.iitu.springlab.loan.OverdueLoanReport  : 2 overdue loans (thread sched-1)

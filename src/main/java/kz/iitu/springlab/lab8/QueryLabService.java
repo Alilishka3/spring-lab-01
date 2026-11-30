@@ -8,6 +8,7 @@ import org.hibernate.SessionFactory;
 import org.hibernate.stat.Statistics;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -53,6 +54,7 @@ public class QueryLabService {
 
     /** Task 3.2: the bulk update — one UPDATE statement, no entities loaded. */
     @Transactional
+    @CacheEvict(cacheNames = "books", allEntries = true)   // lab 13: a bulk UPDATE changes many cached DTOs
     public QueryRun archiveOlderThan(int year) {
         return measure("archiveOlderThan(" + year + ") [bulk]", () -> books.archiveOlderThan(year));
     }

@@ -1,6 +1,7 @@
 package kz.iitu.springlab.lab11;
 
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.annotation.Order;
@@ -38,10 +39,20 @@ public class InvoiceSecurityConfiguration {
 
     @Bean
     @Order(1)
-    SecurityFilterChain invoiceApiChain(HttpSecurity http, Lab11Properties props) throws Exception {
+    SecurityFilterChain invoiceApiChain(HttpSecurity http, Lab11Properties props,
+                                        @Value("${app.lab13.permit-slow:false}") boolean permitSlow) throws Exception {
+        // lab 13, task 4: /api/slow joins this stateless chain only when app.lab13.permit-slow is true,
+        // which is set in application-perf.yml alone. Outside the perf profile the path is not matched
+        // here, falls to the lab 10 chain and is denied, and the controller itself does not exist.
+        String[] paths = permitSlow
+                ? new String[] {"/api/invoices/**", "/lab11/**", "/api/slow"}
+                : new String[] {"/api/invoices/**", "/lab11/**"};
         http
-            .securityMatcher("/api/invoices/**", "/lab11/**")
+            .securityMatcher(paths)
             .authorizeHttpRequests(auth -> {
+                if (permitSlow) {
+                    auth.requestMatchers(HttpMethod.GET, "/api/slow").permitAll();
+                }
                 if (props.trainingIssuer()) {
                     auth.requestMatchers(HttpMethod.GET, "/lab11/token").permitAll();
                 }
