@@ -1,0 +1,11 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+testing-spring-lab,kz.iitu.testinglab.task,TaskRequest,0,6,0,0,0,1,0,1,0,1
+testing-spring-lab,kz.iitu.testinglab.task,TaskController,25,35,0,0,4,8,3,4,3,4
+testing-spring-lab,kz.iitu.testinglab.task,CompletionRequest,6,0,0,0,1,0,1,0,1,0
+testing-spring-lab,kz.iitu.testinglab.task,TaskNotFoundException,0,11,0,0,0,4,0,2,0,2
+testing-spring-lab,kz.iitu.testinglab.task,TaskService,80,78,16,4,15,14,12,7,2,7
+testing-spring-lab,kz.iitu.testinglab.task,TaskPageResponse,39,0,0,0,3,0,2,0,2,0
+testing-spring-lab,kz.iitu.testinglab.task,ApiExceptionHandler,20,19,0,0,6,5,2,2,2,2
+testing-spring-lab,kz.iitu.testinglab.task,DuplicateTaskException,5,0,0,0,2,0,1,0,1,0
+testing-spring-lab,kz.iitu.testinglab.task,Task,0,47,1,1,0,19,1,9,0,9
+testing-spring-lab,kz.iitu.testinglab.task,TaskResponse,0,27,0,0,0,2,0,2,0,2
