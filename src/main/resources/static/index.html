@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lab 9 - Accounts</title>
+<style>
+  body { font-family: Segoe UI, Arial, sans-serif; background: #f4f6f8; margin: 0; padding: 32px; color: #222; }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  h1 { margin: 0 0 4px; font-size: 24px; }
+  .sub { color: #666; margin-bottom: 24px; font-size: 14px; }
+  .card { background: #fff; border-radius: 10px; padding: 20px; margin-bottom: 20px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+  h2 { font-size: 17px; margin: 0 0 14px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #eee; }
+  th { font-size: 13px; color: #666; font-weight: 600; }
+  td.num { font-variant-numeric: tabular-nums; }
+  form { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; }
+  label { display: flex; flex-direction: column; font-size: 13px; color: #555; gap: 4px; }
+  select, input { padding: 7px 8px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; }
+  input { width: 110px; }
+  button { padding: 8px 16px; border: 0; border-radius: 6px; background: #2563eb; color: #fff; font-size: 14px; cursor: pointer; }
+  button.light { background: #e5e7eb; color: #222; }
+  #msg { margin-top: 14px; padding: 10px 12px; border-radius: 6px; display: none; font-size: 14px; }
+  #msg.ok { display: block; background: #e7f6ec; color: #17633a; }
+  #msg.err { display: block; background: #fdecec; color: #9b1c1c; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Lab 9 - Spring transactions</h1>
+  <div class="sub">Accounts are stored in H2, the schema is created by Flyway (V1-V4). A transfer runs in one @Transactional method.</div>
+
+  <div class="card">
+    <h2>Accounts</h2>
+    <table>
+      <thead><tr><th>ID</th><th>Owner</th><th>Balance</th><th>Status</th><th>Version</th></tr></thead>
+      <tbody id="rows"><tr><td colspan="5">Loading...</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Transfer money</h2>
+    <form id="tf">
+      <label>From <select id="from"></select></label>
+      <label>To <select id="to"></select></label>
+      <label>Amount <input id="amount" type="number" step="0.01" min="0.01" value="100.00"></label>
+      <button type="submit">Transfer</button>
+      <button type="button" class="light" id="refresh">Refresh</button>
+    </form>
+    <div id="msg"></div>
+  </div>
+</div>
+
+<script>
+  const rows = document.getElementById('rows');
+  const from = document.getElementById('from');
+  const to = document.getElementById('to');
+  const msg = document.getElementById('msg');
+
+  async function load() {
+    const accounts = await fetch('/api/accounts').then(r => r.json());
+    rows.innerHTML = accounts.map(a =>
+      `<tr><td>${a.id}</td><td>${a.ownerName}</td><td class="num">${Number(a.balance).toFixed(2)}</td>` +
+      `<td>${a.status}</td><td>${a.version}</td></tr>`).join('');
+    const keepFrom = from.value, keepTo = to.value;
+    const opts = accounts.map(a => `<option value="${a.id}">${a.ownerName}</option>`).join('');
+    from.innerHTML = opts; to.innerHTML = opts;
+    from.value = keepFrom || accounts[0]?.id;
+    to.value = keepTo || accounts[1]?.id;
+  }
+
+  function show(text, ok) { msg.textContent = text; msg.className = ok ? 'ok' : 'err'; }
+
+  document.getElementById('tf').addEventListener('submit', async e => {
+    e.preventDefault();
+    const params = new URLSearchParams({ from: from.value, to: to.value, amount: document.getElementById('amount').value });
+    const res = await fetch('/api/transfers?' + params, { method: 'POST' });
+    const body = await res.json().catch(() => ({}));
+    if (res.ok) show('Transfer committed.', true);
+    else show('Transaction rolled back: ' + (body.error || res.status) + '. Balances did not change.', false);
+    load();
+  });
+
+  document.getElementById('refresh').addEventListener('click', load);
+  load();
+</script>
+</body>
+</html>
