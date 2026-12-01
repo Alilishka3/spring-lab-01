@@ -20,6 +20,7 @@
             <a href="/" class="is-active">Home</a>
             <a href="/books">Catalogue</a>
             <a href="/books/new">Add a book</a>
+            <a href="#labs">Labs 1-13</a>
             <a href="/login">Log in</a>
         </nav>
     </div>
@@ -41,9 +42,9 @@
         <div class="shelf" id="shelf" aria-label="Books on the shelf"></div>
     </section>
 
-    <section aria-labelledby="labs-h" style="padding-bottom: 64px">
+    <section id="labs" aria-labelledby="labs-h" style="padding-bottom: 64px">
         <h2 id="labs-h">How the project grew</h2>
-        <p class="lead">Every laboratory work added one layer to the same application. The links open the live endpoints.</p>
+        <p class="lead">Every laboratory work added one layer to the same application. Press a button to call the live endpoint; the answer appears under the lab. Log in first (user / user123 or admin / admin123).</p>
         <ol class="labs">
             <li class="lab">
                 <span class="lab-no">1</span>
@@ -117,7 +118,97 @@
                     <a href="/swagger-ui.html">Swagger UI</a>
                 </div>
             </li>
+            <li class="lab">
+                <span class="lab-no">8</span>
+                <div><h3>JPA and Spring Data</h3>
+                    <p>PostgreSQL, entities Book, Author, Publisher and Tag, repositories, Page and Slice, the N+1 problem. Variant 1: books by publisher.</p></div>
+                <div class="lab-links">
+                    <a href="/api/books?page=1&amp;size=3&amp;sort=year,desc">Page</a>
+                    <a href="/api/books/slice?size=3">Slice</a>
+                    <a href="/api/books/by-publisher?name=Addison-Wesley">/by-publisher</a>
+                    <a href="/api/lab8/queries">/queries</a>
+                    <a href="/api/lab8/n-plus-one?fetch=false">N+1</a>
+                    <a href="/api/lab8/n-plus-one?fetch=true">fetch join</a>
+                </div>
+            </li>
+            <li class="lab">
+                <span class="lab-no">9</span>
+                <div><h3>Transactions and Flyway</h3>
+                    <p>A separate project (lab9-transactions): @Transactional rollback, REQUIRED and REQUIRES_NEW, isolation, @Version, Flyway V1 to V4. It is shown by its tests.</p></div>
+                <div class="lab-links">
+                    <button type="button" data-show="lab9-results">Show the results</button>
+                </div>
+            </li>
+            <li class="lab">
+                <span class="lab-no">10</span>
+                <div><h3>Spring Security</h3>
+                    <p>Users in the database, BCrypt, roles USER and ADMIN, CSRF, everything not listed is denied. Variant 1: our own login page.</p></div>
+                <div class="lab-links">
+                    <a href="/login">/login</a>
+                    <a href="/books/new">/books/new (admin)</a>
+                    <a href="/admin">/admin (admin)</a>
+                </div>
+            </li>
+            <li class="lab">
+                <span class="lab-no">11</span>
+                <div><h3>JWT resource server</h3>
+                    <p>The invoice API checks the token signature, issuer, audience, expiry and scope, then RBAC and ABAC rules, and writes every decision to the audit log.</p></div>
+                <div class="lab-links">
+                    <button type="button" data-token="valid" data-invoice="1">Valid token</button>
+                    <button type="button" data-token="expired" data-invoice="1">Expired</button>
+                    <button type="button" data-token="wrong-audience" data-invoice="1">Wrong audience</button>
+                    <button type="button" data-token="untrusted-key" data-invoice="1">Untrusted key</button>
+                    <button type="button" data-token="no-scope" data-invoice="1">No scope</button>
+                    <button type="button" data-token="id-token" data-invoice="1">ID token</button>
+                    <button type="button" data-token="valid" data-invoice="3">Confidential (ABAC)</button>
+                </div>
+            </li>
+            <li class="lab">
+                <span class="lab-no">12</span>
+                <div><h3>Testing</h3>
+                    <p>A separate project (testing-spring-lab): JUnit 5, Mockito, @WebMvcTest, @DataJpaTest, RestTestClient, Testcontainers and JaCoCo coverage.</p></div>
+                <div class="lab-links">
+                    <button type="button" data-show="lab12-results">Show the results</button>
+                    <a href="/reports/lab12-jacoco/index.html" target="_blank">JaCoCo report</a>
+                </div>
+            </li>
+            <li class="lab">
+                <span class="lab-no">13</span>
+                <div><h3>Cache, @Async, @Scheduled, WebFlux</h3>
+                    <p>Variant 1: a book by id is cached in Caffeine (press it twice and compare the time), the loan confirmation runs with @Async, the overdue report runs every 30 s.</p></div>
+                <div class="lab-links">
+                    <a href="/api/books/1">/api/books/1</a>
+                    <a href="/actuator/caches">/actuator/caches</a>
+                    <a href="/actuator/metrics/cache.gets">cache metrics (admin)</a>
+                    <button type="button" data-post="/api/loans?bookId=1">Borrow (@Async)</button>
+                    <button type="button" data-post="/api/loans/self-invocation?bookId=1">Self-invocation</button>
+                    <a href="http://localhost:8081/slow" target="_blank">WebFlux :8081</a>
+                </div>
+            </li>
         </ol>
+        <!-- Results of the two separate projects, shown by the "Show the results" buttons. -->
+        <template id="lab9-results">Lab 9, project lab9-transactions: ./mvnw test, 13 tests, BUILD SUCCESS
+
+Rollback     RuntimeException after the debit: "Initiating transaction rollback", balances unchanged
+             checked exception: committed; with rollbackFor = Exception.class: rolled back
+Propagation  REQUIRED: the audit row joins the outer transaction and is rolled back with it (0 rows)
+             REQUIRES_NEW: outer transaction suspended, audit committed separately (1 row)
+Isolation    READ_COMMITTED sees the committed +50 of the other transaction on the second read
+Locking      @Version: the stale copy fails with an optimistic locking exception
+Flyway       V1 to V3 applied, V4 (index on owner_name) applied on the next start; ddl-auto=validate</template>
+        <template id="lab12-results">Lab 12, project testing-spring-lab: ./mvnw clean test -DexcludedGroups=integration
+
+TaskServiceTest            unit     6 tests
+TaskServiceBranchTest      unit    16 tests
+TaskControllerTest         slice    5 tests   @WebMvcTest + MockMvc + @MockitoBean
+TaskControllerBranchTest   slice    9 tests
+TaskRepositoryTest         slice    4 tests   @DataJpaTest
+TaskRestTestClientTest     context  2 tests   real HTTP on a random port
+TaskPaginationTest         context  6 tests
+Tests run: 48, Failures: 0, Errors: 0, Skipped: 0, BUILD SUCCESS
+
+TaskPostgresIntegrationTest (Testcontainers, PostgreSQL 16) is written; it needs Docker to run.
+JaCoCo: TaskService lines 48% to 100%, branches 20% to 100%; TaskController 100%.</template>
     </section>
 </main>
 
@@ -145,5 +236,6 @@
         })
         .catch(() => { document.getElementById('shelf').hidden = true; });
 </script>
+<script src="/js/labs.js"></script>
 </body>
 </html>

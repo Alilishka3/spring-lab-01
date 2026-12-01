@@ -30,6 +30,12 @@ public class SecurityConfiguration {
                 // browser probes (Chrome DevTools asks for /.well-known/...): let them 404 instead of
                 // being saved as the page to return to after login
                 .requestMatchers("/.well-known/**").permitAll()
+                // the lab showcase on the start page: its script and the saved JaCoCo report of lab 12
+                .requestMatchers("/js/**", "/reports/**").permitAll()
+                // the lab showcase: read-only demo endpoints of labs 1 to 4 and 8, for any signed-in user
+                .requestMatchers(HttpMethod.GET, "/api/hello", "/api/info", "/api/reverse", "/api/lab2/**",
+                        "/api/lab3/**", "/api/lab4/**", "/api/lab8/**", "/api/csrf").hasAnyRole("USER", "ADMIN")
+                .requestMatchers(HttpMethod.GET, "/actuator/env/**", "/actuator/metrics/**").hasRole("ADMIN")
                 // admin only: the pages that open the add and edit forms (more specific, so first)
                 .requestMatchers("/books/new", "/books/*/edit").hasRole("ADMIN")
                 // user and admin: read the catalogue (pages and the read-only API)

@@ -252,3 +252,11 @@ input:focus, select:focus { outline: none; border-color: var(--lamp); box-shadow
 .site-header .btn-quiet { color: #c9d2e3; border-color: rgba(255,255,255,.25); background: transparent; }
 .site-header .btn-quiet:hover { color: #fff; background: rgba(255,255,255,.08); }
 .login-page { max-width: 420px; }
+
+/* ---------- lab showcase ---------- */
+.lab-links button { font: 600 .9rem/1.2 var(--sans); padding: 6px 10px; border: 1px solid var(--line);
+                    border-radius: var(--radius); background: var(--card); color: var(--ink); cursor: pointer; }
+.lab-links button:hover { border-color: var(--ink); background: var(--ok-bg); }
+.lab-out { grid-column: 1 / -1; margin: 0; max-height: 360px; overflow: auto; white-space: pre-wrap; word-break: break-word;
+           background: #0f172a; color: #e2e8f0; font: .85rem/1.45 Consolas, monospace; padding: 14px 16px;
+           border-radius: var(--radius); }
