@@ -15,7 +15,7 @@
     --marker: rgba(255, 213, 74, .75);
     --danger: #c0392b;
     --danger-bg: #fcefed;
-    --ok-bg: #fff6d6;
+    --ok-bg: #f1f4f9;
 
     --g-programming: #2b4c7e;
     --g-novel: #8c2f39;
@@ -52,7 +52,7 @@ h2 { font-size: 1.6rem; }
 p  { margin: 0 0 1em; }
 
 a { color: var(--ink); text-decoration-color: var(--brass); text-decoration-thickness: 2px; text-underline-offset: 3px; }
-a:hover { color: var(--ink); background: linear-gradient(transparent 55%, var(--marker) 55%); }
+a:hover { color: var(--ink); }
 
 :focus-visible { outline: 3px solid #e0a800; outline-offset: 2px; border-radius: 3px; }
 
@@ -60,15 +60,6 @@ a:hover { color: var(--ink); background: linear-gradient(transparent 55%, var(--
 .page { padding-top: 40px; padding-bottom: 64px; }
 .narrow { max-width: 720px; }
 .lead { color: var(--muted); font-size: 1.1rem; }
-
-/* The highlighter: one stroke under each page title, like a marked line in a notebook. */
-.page-head h1, .hero h1, .book h1, .page > h1 {
-    text-decoration: underline;
-    text-decoration-color: var(--marker);
-    text-decoration-thickness: .34em;
-    text-underline-offset: -.22em;
-    text-decoration-skip-ink: none;
-}
 
 /* ---------- header ---------- */
 .site-header { background: var(--ink); color: #fff; }
